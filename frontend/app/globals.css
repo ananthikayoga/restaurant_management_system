@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply antialiased;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-neutral-900/60 backdrop-blur-xl border border-white/10;
+  }
+  .glass-strong {
+    @apply bg-neutral-900/80 backdrop-blur-2xl border border-white/10;
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent to-accent-glow bg-clip-text text-transparent;
+  }
+}
+
+/* Light mode overrides */
+html.light body {
+  @apply bg-slate-100 text-slate-900;
+}
+html.light .glass {
+  @apply bg-white/80 border-slate-200/80;
+}
+html.light .glass-strong {
+  @apply bg-white/95 border-slate-200;
+}
+
+/* Flip near-white text to dark in light mode so it stays readable */
+html.light .text-white,
+html.light .text-slate-100,
+html.light .text-slate-200,
+html.light .text-slate-300 {
+  color: #0f172a; /* slate-900 */
+}
+html.light .text-slate-400 {
+  color: #475569; /* slate-600 */
+}
+html.light .text-slate-500 {
+  color: #64748b; /* slate-500 */
+}
+
+/* Inputs that used dark transparent backgrounds need light surfaces */
+html.light .bg-black\/50 {
+  background-color: rgba(241, 245, 249, 0.7); /* slate-100 @ 70% */
+  color: #0f172a;
+}
+html.light .bg-black\/50::placeholder,
+html.light .bg-black\/50:placeholder-shown {
+  color: #64748b;
+}
+
+/* Card image gradient overlay was pure black — soften in light mode */
+html.light .from-black\/90 {
+  --tw-gradient-from: rgba(15, 23, 42, 0.35) var(--tw-gradient-from-position);
+}
+
+/* Borders that were white-on-dark become slate-on-light */
+html.light .border-white\/10,
+html.light .border-white\/5 {
+  border-color: rgba(15, 23, 42, 0.1);
+}
